@@ -277,7 +277,8 @@ function checkOverdue() {
   const frame = document.getElementById('protoFrame');
   addEventListener('message', e => {
     if (e.source !== frame.contentWindow || !e.data || e.data.type !== 'proto-height') return;
-    frame.style.height = Math.ceil(e.data.height) + 'px';
+    // الإطار box-sizing:border-box، فيُضاف سمك حدوده حتى لا ينقص عن المحتوى فيظهر شريط تمرير
+    frame.style.height = Math.ceil(e.data.height) + (frame.offsetHeight - frame.clientHeight) + 'px';
   });
 })();
 </script>

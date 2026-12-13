@@ -128,7 +128,7 @@ $('#reset').addEventListener('click',()=>{S=seed();sel=null;save();render()});
 
 // عند تضمين البوابة في التقرير: تُبلغ الصفحة الأم بارتفاعها ليتمدد الإطار بلا شريط تمرير داخلي
 const embedded=window.parent!==window;
-const postHeight=()=>{if(embedded)parent.postMessage({type:'proto-height',height:document.body.offsetHeight},'*')};
+const postHeight=()=>{if(embedded)parent.postMessage({type:'proto-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*')};
 if(embedded){document.documentElement.classList.add('embedded');new ResizeObserver(postHeight).observe(document.body)}
 
 function render(){now=Date.now();rollDay();dash();fix();gate();athar();postHeight()}
