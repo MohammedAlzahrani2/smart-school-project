@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوابة متوسطة عكاظ الذكية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="prototype.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div><h1>بوابة متوسطة عكاظ الذكية</h1><p>بلاغ واحد، مسح واحد، مؤشر واحد: ثلاث خدمات تتشارك البيانات نفسها</p></div>
+  <span class="demo">نموذج أولي – بيانات تجريبية</span>
+</div></header>
+<nav aria-label="أقسام البوابة"><div class="wrap">
+  <a href="#dashboard">لوحة القائد</a>
+  <a href="#fix">بلِّغ: الصيانة</a>
+  <a href="#gate">حاضر: الانضباط</a>
+  <a href="#athar">أثر: التحصيل</a>
+</div></nav>
+
+<main class="wrap">
+<section data-view="dashboard">
+  <h2 class="lead" id="dLead" tabindex="-1"></h2>
+  <p class="mut">مؤشرات المبادرات الثلاث في شاشة واحدة، تتحدث فور أي بلاغ أو مسح أو تعديل في الأقسام الأخرى.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="panel"><h3>تنبيهات اليوم المترابطة</h3><ul class="alerts" id="alerts"></ul></div>
+    <div class="panel"><h3>البلاغات المفتوحة حسب الموقع</h3><div id="locBars"></div>
+      <h3 class="gap">الطلاب حسب مستوى الخطر الأكاديمي</h3><div id="riskBars"></div>
+      <div class="flow"><span>بلِّغ</span>←<span>حاضر</span>←<span>أثر</span>←<span>لوحة القائد</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-view="fix">
+  <h2 class="lead" tabindex="-1">بلاغ العطل يصل ويُصنَّف ويُتابَع حتى الإغلاق</h2>
+  <p class="mut">في الواقع يمسح المعلم باركود الموقع فيُفتح النموذج والموقع معبأ. جرّب: اضغط موقعاً كأنك مسحت باركوده.</p>
+  <div class="qr" id="qrs"></div>
+  <form class="panel form" id="fForm">
+    <label>الموقع<select id="fLoc" required></select></label>
+    <label>نوع العطل<select id="fType"><option>تكييف</option><option>كهرباء وإنارة</option><option>سباكة ومياه</option><option>أثاث</option><option>أجهزة تقنية وعرض</option><option>أبواب ونوافذ</option></select></label>
+    <label>التأثير<select id="fImp"><option value="s">يهدد السلامة</option><option value="l" selected>يعطّل التعلم</option><option value="m">بسيط</option></select></label>
+    <label>وصف مختصر<input id="fDesc" maxlength="120" placeholder="مثال: المكيف لا يبرد" required></label>
+    <button class="pri" type="submit">إرسال البلاغ</button>
+  </form>
+  <div class="log" id="fLog" aria-live="polite">سجل الإشعارات الآلية يظهر هنا.</div>
+  <div class="sec-h"><h3>البلاغات</h3><label class="inline">عرض<select id="fFilter"><option value="open">المفتوحة</option><option value="all">الكل</option></select></label></div>
+  <div class="scroll"><table><thead><tr><th>رقم</th><th>الموقع</th><th>العطل</th><th>الأولوية</th><th>المهلة</th><th>الحالة</th><th>إجراء الفني</th></tr></thead><tbody id="fRows"></tbody></table></div>
+</section>
+
+<section data-view="gate">
+  <h2 class="lead" tabindex="-1">مسح البطاقة يسجّل التأخر ويجهّز رسالة الأسرة في ثوانٍ</h2>
+  <p class="mut">أدخل رقم الطالب كما يقرؤه الماسح من باركود البطاقة، أو اختر طالباً.</p>
+  <form class="panel form" id="gForm">
+    <label>رقم الطالب<input id="gId" inputmode="numeric" list="gList" placeholder="مثال: 1007" required></label>
+    <datalist id="gList"></datalist>
+    <label>الحدث<select id="gKind"><option value="late">تأخر صباحي</option><option value="abs">غياب (من تقرير نور)</option></select></label>
+    <button class="pri" type="submit">تسجيل</button>
+  </form>
+  <div class="panel" style="margin-top:14px">
+    <h3>رسالة ولي الأمر الجاهزة</h3>
+    <p id="gMsg" class="mut" aria-live="polite">سجّل حدثاً لتظهر الرسالة.</p>
+    <button id="gCopy" type="button">نسخ الرسالة</button>
+  </div>
+  <div class="sec-h"><h3>الإنذار المبكر (هذا الشهر)</h3><span class="mut" style="font-size:14px">أصفر: 3 غيابات أو 3 تأخرات · برتقالي: 5 غيابات · أحمر: 8 فأكثر</span></div>
+  <div class="scroll"><table><thead><tr><th>الطالب</th><th>الفصل</th><th>غياب</th><th>تأخر</th><th>المستوى</th><th>الإجراء التالي</th></tr></thead><tbody id="gRows"></tbody></table></div>
+</section>
+
+<section data-view="athar">
+  <h2 class="lead" tabindex="-1">مؤشر الخطر يكشف المتعثر في الأسبوع الرابع لا في نهاية الفصل</h2>
+  <p class="mut">المؤشر = 0.5 × (100 − متوسط الدرجات) + 0.3 × نسبة الغياب × 5 + 0.2 × (100 − إنجاز الواجبات). الغياب يأتي مباشرة من «حاضر»؛ عدّل الدرجات لترى أثرها.</p>
+  <div class="sec-h"><h3>الطلاب مرتبين بالأولوية</h3><label class="inline">الفصل<select id="aCls"></select></label></div>
+  <div class="scroll"><table><thead><tr><th>الطالب</th><th>الدرجات %</th><th>الواجبات %</th><th>غياب %</th><th>المؤشر</th><th><span class="sr-only">الخطة</span></th></tr></thead><tbody id="aRows"></tbody></table></div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="panel"><h3 id="pTitle">الخطة العلاجية</h3><p class="plan mut" id="pBody">اختر طالباً من الجدول.</p></div>
+    <div class="panel"><h3>التقرير الشهري لولي الأمر</h3><p class="plan mut" id="rBody">اختر طالباً من الجدول.</p><button id="rCopy" type="button">نسخ التقرير</button></div>
+  </div>
+  <p class="mut small" style="margin-top:12px">في هذا النموذج تُولَّد المسودات بقواعد ثابتة. في التطبيق الفعلي يصيغها Gemini من المهارات المتعثرة دون اسم الطالب، ويراجعها المعلم قبل الإرسال.</p>
+</section>
+
+<p class="mut reset-row">بيانات تجريبية محفوظة في متصفحك فقط. <button id="reset" type="button">إعادة البيانات التجريبية</button></p>
+</main>
+</body>
+</html>

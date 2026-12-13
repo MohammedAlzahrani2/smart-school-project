@@ -1,0 +1,83 @@
+/* تنسيقات بوابة متوسطة عكاظ الذكية (تعتمد على ../css/theme.css) */
+body{font-size:16px;line-height:1.6}
+h1,h2,h3{line-height:1.2;margin:0}
+[tabindex="-1"]:focus{outline:none}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
+.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.mut{color:var(--mut)}
+.small{font-size:13px}
+
+/* الوسوم الملونة */
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:500;white-space:nowrap}
+.t-red{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red-ink)}
+.t-amb{background:color-mix(in srgb,var(--amb) 18%,transparent);color:var(--amb-ink)}
+.t-g{background:color-mix(in srgb,var(--g) 16%,transparent);color:var(--g-ink)}
+.t-n{background:var(--mist);color:var(--mut)}
+
+/* الترويسة والتنقل */
+header{background:var(--brand);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding-block:28px 20px}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:700}
+header p{margin:6px 0 0}
+.demo{font-size:13px;background:#0003;padding:4px 12px;border-radius:99px}
+nav{background:var(--brand);border-top:1px solid #ffffff33;position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;font-weight:500;border-bottom:3px solid transparent}
+nav a:hover{border-color:#ffffff80}
+nav a[aria-current=page]{border-color:#fff;font-weight:700}
+header :focus-visible,nav :focus-visible{outline-color:#fff}
+.embedded nav{position:static}
+
+/* الأقسام */
+main.wrap{padding-block:28px 48px}
+section[data-view]{display:none}
+section[data-view].on{display:block}
+.lead{font-size:clamp(22px,3.4vw,32px);font-weight:700;margin-bottom:6px}
+
+/* لوحة القائد */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0;border-block:2px solid var(--ink);margin:20px 0 28px}
+.kpi{padding:16px 14px;border-inline-start:1px solid var(--line)}
+.kpi:first-child{border-inline-start:0}
+.kpi b{display:block;font-size:clamp(30px,4.5vw,44px);line-height:1.1;font-weight:700}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi.hot b{color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h3{font-size:19px;margin-bottom:12px}
+.panel h3.gap{margin-top:22px}
+.alerts{list-style:none;margin:0;padding:0}
+.alerts li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.alerts li:first-child{border-top:0}
+.bar{display:grid;grid-template-columns:8.5em 1fr 2.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--g)}
+.bar.hot i{background:var(--red)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px}
+.flow span{background:var(--mist);padding:6px 12px;border-radius:8px}
+
+/* النماذج والجداول */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;align-items:end}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.inline{display:flex;align-items:center;gap:8px}
+label.inline select{width:auto}
+input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:44px;resize:vertical}
+.qr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.qr button{font-size:14px;min-height:40px;padding:0 12px;background:var(--mist);border-color:transparent}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500;border-bottom:2px solid var(--ink)}
+td button{min-height:36px;font-size:14px;padding:0 10px}
+.log{font-size:14px;background:var(--mist);border-radius:10px;padding:10px 14px;margin-top:14px;min-height:46px}
+.sec-h{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:28px 0 10px}
+.sec-h h3{font-size:20px}
+
+/* أثر */
+.risk{display:flex;align-items:center;gap:8px}
+.risk i{display:block;height:8px;border-radius:4px;width:60px;background:var(--line);position:relative;overflow:hidden}
+.risk i::after{content:"";position:absolute;inset:0;inset-inline-end:auto;width:var(--w);background:var(--c)}
+.plan{white-space:pre-line;font-size:15px}
+
+.reset-row{margin-top:36px;font-size:13px}
+.reset-row button{min-height:36px;font-size:13px}
